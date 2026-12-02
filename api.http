@@ -2,6 +2,7 @@
 @internalUrl = http://localhost:5099
 @externalApiKey = development-external-key
 @internalBearerToken = <entra-access-token>
+@animalId = 00000000-0000-0000-0000-000000000000
 
 ### External API - list public animal profiles (API key required)
 GET {{externalUrl}}/api/external/animals
@@ -38,5 +39,15 @@ Content-Type: application/json
 
 ### External API - list public profiles from the external API's in-memory dataset
 GET {{externalUrl}}/api/external/animals
+X-API-Key: {{externalApiKey}}
+Accept: application/json
+
+### External API MVC example - list public animal profiles
+GET {{externalUrl}}/api/external/mvc/animals
+X-API-Key: {{externalApiKey}}
+Accept: application/json
+
+### External API MVC example - get a public profile by ID
+GET {{externalUrl}}/api/external/mvc/animals/{{animalId}}
 X-API-Key: {{externalApiKey}}
 Accept: application/json
